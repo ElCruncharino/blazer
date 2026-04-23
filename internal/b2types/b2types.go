@@ -280,6 +280,7 @@ type ListUnfinishedLargeFilesRequest struct {
 	BucketID     string `json:"bucketId"`
 	Continuation string `json:"startFileId,omitempty"`
 	Count        int    `json:"maxFileCount,omitempty"`
+	NamePrefix   string `json:"namePrefix,omitempty"`
 }
 
 type ListUnfinishedLargeFilesResponse struct {

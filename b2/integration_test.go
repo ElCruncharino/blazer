@@ -303,19 +303,19 @@ func TestAttrs(t *testing.T) {
 	defer done()
 
 	attrlist := []*Attrs{
-		{
+		&Attrs{
 			ContentType: "jpeg/stream",
 			Info: map[string]string{
 				"one": "a",
 				"two": "b",
 			},
 		},
-		{
+		&Attrs{
 			ContentType:  "application/MAGICFACE",
 			LastModified: time.Unix(1464370149, 142000000),
 			Info:         map[string]string{}, // can't be nil
 		},
-		{
+		&Attrs{
 			ContentType: "arbitrarystring",
 			Info: map[string]string{
 				"spaces":  "string with spaces",
@@ -1160,7 +1160,7 @@ func TestListKeys(t *testing.T) {
 	bucket, done := startLiveTest(ctx, t)
 	defer done()
 
-	n := 10 // less than 16 to avoid "b2_create_key: 429: 15 calls per PT10S allowed for: API_CREATE_KEY_CALLED"
+	n := 20
 
 	for i := 0; i < n; i++ {
 		key, err := bucket.CreateKey(ctx, fmt.Sprintf("%d-list-key-test", i), Capabilities("listBuckets"))

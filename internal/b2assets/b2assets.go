@@ -186,8 +186,8 @@ type bintree struct {
 }
 
 var _bintree = &bintree{nil, map[string]*bintree{
-	"data": {nil, map[string]*bintree{
-		"status.html": {dataStatusHtml, map[string]*bintree{}},
+	"data": &bintree{nil, map[string]*bintree{
+		"status.html": &bintree{dataStatusHtml, map[string]*bintree{}},
 	}},
 }}
 
